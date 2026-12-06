@@ -38,13 +38,14 @@ def main() -> None:
     cuentas = resultados.get("cuentas", {})
 
     ahora = datetime.now(timezone(OFFSET_VE))
+    fin = ahora + timedelta(seconds=1)
 
     salida = {
         "reto": "video",
         "repositorio": "hackathon-ia/participante-017",
         "commit": "0" * 40,  # Se remplaza con el hash real al hacer commit
         "inicio": ahora.isoformat(),
-        "fin": ahora.isoformat(),
+        "fin": fin.isoformat(),
         "procesados": [
             {
                 "archivo": "video.mp4",
