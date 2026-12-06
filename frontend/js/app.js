@@ -44,7 +44,7 @@
    */
   async function cargarSalida() {
     try {
-      const respuesta = await fetch("salida.json", {
+      const respuesta = await fetch("/salida.json", {
         cache: "no-cache",
       });
 
