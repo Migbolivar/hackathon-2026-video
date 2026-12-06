@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reto 1 — Video | Hackathon IA 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="contenido-cabecera">
+      <div class="marca">
+        <span class="globo">●</span>
+        <span class="nombre">Reto 1 — Video</span>
+      </div>
+      <nav class="navegacion">
+        <a href="#" class="activo">Resultados</a>
+        <a href="#">Video</a>
+      </nav>
+      <div class="acciones">
+        <button id="btn-descargar" class="boton boton-secundario">Descargar salida.json</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="principal">
+
+    <section class="hero">
+      <div class="contenido-hero">
+        <p class="etiqueta-hero">Análisis de tráfico vehicular · Hackathon IA 2026</p>
+        <h1 class="titulo-hero">
+          <span class="numero-total" id="total-objetos">—</span>
+          <span class="label-total">objetos detectados</span>
+        </h1>
+        <p class="subtitulo-hero">Conteo simultáneo máximo por categoría a partir de <cite>video.mp4</cite></p>
+      </div>
+    </section>
+
+    <section class="cuerpo">
+      <div class="columna-video">
+        <figure class="video-container">
+          <video id="video-reproductor" controls preload="metadata" poster="../data/video.mp4">
+            <source src="../data/video.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de video.
+          </video>
+          <figcaption class="video-pie">video.mp4 · 8993 frames · 29.97 FPS</figcaption>
+        </figure>
+      </div>
+
+      <div class="columna-metricas">
+        <h2 class="titular-seccion">Métricas</h2>
+
+        <div class="metrica" data-tipo="carros">
+          <span class="valor-metrica" id="val-carros">—</span>
+          <span class="etiqueta-metrica">Carros</span>
+        </div>
+
+        <div class="metrica" data-tipo="motos">
+          <span class="valor-metrica" id="val-motos">—</span>
+          <span class="etiqueta-metrica">Motos</span>
+        </div>
+
+        <div class="metrica" data-tipo="autobuses">
+          <span class="valor-metrica" id="val-autobuses">—</span>
+          <span class="etiqueta-metrica">Autobuses</span>
+        </div>
+
+        <div class="metrica" data-tipo="personas">
+          <span class="valor-metrica" id="val-personas">—</span>
+          <span class="etiqueta-metrica">Personas</span>
+        </div>
+
+        <div class="metrica metrica-infraccion" data-tipo="infracciones">
+          <span class="valor-metrica" id="val-infracciones">—</span>
+          <span class="etiqueta-metrica">Infracciones</span>
+        </div>
+
+        <div class="tarjeta-grafico">
+          <h3 class="titular-grafico">Distribución de conteos</h3>
+          <canvas id="grafico-barras" height="200"></canvas>
+        </div>
+
+        <div class="tarjeta-json">
+          <h3 class="titular-json">salida.json</h3>
+          <div class="visor-json" id="visor-json">
+            <pre><code id="codigo-json">Cargando...</code></pre>
+          </div>
+          <button id="btn-copiar-json" class="boton boton-texto">Copiar al portapapeles</button>
+          <p class="nota-json">Formato validado contra el esquema oficial del validador del hackatón.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenido-pie">
+      <p>Reto individual 1 · Hackathon IA 2026 · Generado con pipeline RAG de visión computacional</p>
+      <p><small>Archivo de entrega: <code>salida.json</code></small></p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
