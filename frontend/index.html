@@ -6,105 +6,167 @@
   <title>Reto 1 — Video | Hackathon IA 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header class="cabecera">
-    <div class="contenido-cabecera">
-      <div class="marca">
-        <span class="globo">●</span>
-        <span class="nombre">Reto 1 — Video</span>
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text">Reto 1 — Video</span>
+        <span class="badge">YOLOv8 Analysis</span>
       </div>
-      <nav class="navegacion">
-        <a href="#" class="activo">Resultados</a>
-        <a href="#">Video</a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#resultados" class="nav-link active">Resultados</a>
+        <a href="#video" class="nav-link">Video Anotado</a>
+        <a href="#timeline" class="nav-link">Timeline</a>
       </nav>
-      <div class="acciones">
-        <button id="btn-descargar" class="boton boton-secundario">Descargar salida.json</button>
+      <div class="header-actions">
+        <button id="btn-download" class="btn btn-secondary" aria-label="Descargar salida.json">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Descargar JSON
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="principal">
+  <main class="main" role="main">
 
-    <section class="hero">
-      <div class="contenido-hero">
-        <p class="etiqueta-hero">Análisis de tráfico vehicular · Hackathon IA 2026</p>
-        <h1 class="titulo-hero">
-          <span class="numero-total" id="total-objetos">—</span>
-          <span class="label-total">objetos detectados</span>
-        </h1>
-        <p class="subtitulo-hero">Conteo simultáneo máximo por categoría a partir de <cite>video.mp4</cite></p>
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="hero-label">Análisis de Tráfico Vehicular · Hackathon IA 2026</p>
+          <h1 id="hero-title" class="hero-title">
+            <span class="hero-number" id="total-count">—</span>
+            <span class="hero-unit">objetos detectados</span>
+          </h1>
+          <p class="hero-subtitle">Análisis con <strong>YOLOv8n</strong> · <span id="video-meta">Cargando...</span></p>
+        </div>
+        <div class="hero-stats" id="hero-stats" aria-label="Resumen de conteos">
+          <!-- Se llena dinámicamente -->
+        </div>
       </div>
     </section>
 
-    <section class="cuerpo">
-      <div class="columna-video">
-        <figure class="video-container">
-          <video id="video-reproductor" controls preload="metadata" poster="/data/video.mp4">
-            <source src="/data/video.mp4" type="video/mp4">
-            Tu navegador no soporta la reproducción de video.
-          </video>
-          <figcaption class="video-pie">video.mp4 · 8993 frames · 29.97 FPS</figcaption>
-        </figure>
-      </div>
+    <!-- Main Content Grid -->
+    <div class="layout" id="layout">
 
-      <div class="columna-metricas">
-        <h2 class="titular-seccion">Métricas</h2>
-
-        <div class="metrica" data-tipo="carros">
-          <span class="valor-metrica" id="val-carros">—</span>
-          <span class="etiqueta-metrica">Carros</span>
-        </div>
-
-        <div class="metrica" data-tipo="motos">
-          <span class="valor-metrica" id="val-motos">—</span>
-          <span class="etiqueta-metrica">Motos</span>
-        </div>
-
-        <div class="metrica" data-tipo="autobuses">
-          <span class="valor-metrica" id="val-autobuses">—</span>
-          <span class="etiqueta-metrica">Autobuses</span>
-        </div>
-
-        <div class="metrica" data-tipo="personas">
-          <span class="valor-metrica" id="val-personas">—</span>
-          <span class="etiqueta-metrica">Personas</span>
-        </div>
-
-        <div class="metrica metrica-infraccion" data-tipo="infracciones">
-          <span class="valor-metrica" id="val-infracciones">—</span>
-          <span class="etiqueta-metrica">Infracciones</span>
-        </div>
-
-        <div class="tarjeta-grafico">
-          <h3 class="titular-grafico">Distribución de conteos</h3>
-          <canvas id="grafico-barras" height="200"></canvas>
-        </div>
-
-        <div class="tarjeta-json">
-          <h3 class="titular-json">salida.json</h3>
-          <div class="visor-json" id="visor-json">
-            <pre><code id="codigo-json">Cargando...</code></pre>
+      <!-- Panel Izquierdo: Video -->
+      <section class="panel video-panel" id="video" aria-labelledby="video-title">
+        <header class="panel-header">
+          <h2 id="video-title" class="panel-title">Video Anotado por IA</h2>
+          <div class="video-controls">
+            <span class="fps-badge" id="fps-display">— FPS</span>
+            <button class="btn-icon" id="btn-fullscreen" aria-label="Pantalla completa" title="Pantalla completa">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            </button>
           </div>
-          <button id="btn-copiar-json" class="boton boton-texto">Copiar al portapapeles</button>
-          <p class="nota-json">Formato validado contra el esquema oficial del validador del hackatón.</p>
-        </div>
+        </header>
+        <div class="video-wrapper">
+          <div class="video-container">
+            <video id="video-player" controls preload="metadata" poster="/data/video.mp4" playsinline>
+              <source src="/data/video_anotado.mp4" type="video/mp4">
+              <source src="/data/video.mp4" type="video/mp4">
+              Tu navegador no soporta reproducción de video.
+            </video>
+            <!-- Overlay canvas para detecciones interactivas -->
+            <canvas id="overlay-canvas" class="overlay-canvas" aria-hidden="true"></canvas>
+            <div class="video-overlay-info" id="video-overlay" role="status" aria-live="polite">
+              <div class="overlay-item">
+                <span class="overlay-label">Frame</span>
+                <span class="overlay-value" id="current-frame">—</span>
+              </div>
+              <div class="overlay-item">
+                <span class="overlay-label">Tiempo</span>
+                <span class="overlay-value" id="current-time">—</span>
+              </div>
+              <div class="overlay-item">
+                <span class="overlay-label">Objetos</span>
+                <span class="overlay-value" id="frame-count">—</span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="video-caption">Video procesado con YOLOv8n — bounding boxes, etiquetas y detección de infracciones (vehículos rojos)</figcaption>
+        </section>
 
-      </div>
-    </section>
+      <!-- Panel Derecho: Métricas + Gráfico + Timeline -->
+      <aside class="panel sidebar" aria-labelledby="sidebar-title">
+        <header class="panel-header">
+          <h2 id="sidebar-title" class="panel-title">Análisis</h2>
+        </header>
+
+        <!-- Tarjetas de métricas -->
+        <section class="metrics-section" aria-labelledby="metrics-title">
+          <h3 id="metrics-title" class="section-title">Conteos Máximos Simultáneos</h3>
+          <div class="metrics-grid" id="metrics-grid">
+            <!-- Se llena dinámicamente -->
+          </div>
+        </section>
+
+        <!-- Gráfico -->
+        <section class="chart-section" aria-labelledby="chart-title">
+          <h3 id="chart-title" class="section-title">Distribución</h3>
+          <div class="chart-wrapper">
+            <canvas id="chart-bars" height="220"></canvas>
+          </div>
+        </section>
+
+        <!-- Timeline de detecciones -->
+        <section class="timeline-section" id="timeline" aria-labelledby="timeline-title">
+          <h3 id="timeline-title" class="section-title">Timeline de Detecciones</h3>
+          <div class="timeline-controls">
+            <input type="range" id="timeline-slider" min="0" max="100" value="0" aria-label="Navegar timeline">
+            <span id="timeline-time">0:00 / 0:00</span>
+          </div>
+          <div class="timeline-container" id="timeline-container" role="list" aria-label="Eventos de detección">
+            <!-- Se llena dinámicamente -->
+          </div>
+        </section>
+
+        <!-- JSON Viewer -->
+        <section class="json-section" aria-labelledby="json-title">
+          <header class="section-header">
+            <h3 id="json-title" class="section-title">salida.json</h3>
+            <button class="btn btn-text" id="btn-copy-json" aria-label="Copiar JSON al portapapeles">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copiar
+            </button>
+          </header>
+          <div class="json-viewer" id="json-viewer">
+            <pre><code id="json-code">Cargando...</code></pre>
+          </div>
+          <p class="json-note">Formato validado contra el esquema oficial del validador del hackatón.</p>
+        </section>
+      </aside>
+    </div>
 
   </main>
 
-  <footer class="pie">
-    <div class="contenido-pie">
-      <p>Reto individual 1 · Hackathon IA 2026 · Generado con pipeline RAG de visión computacional</p>
-      <p><small>Archivo de entrega: <code>salida.json</code></small></p>
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <p>Reto Individual 1 · Hackathon IA 2026 · Análisis con YOLOv8n (Ultralytics)</p>
+      <p><small>Archivo de entrega: <code>salida.json</code> · Video procesado: <code>video_anotado.mp4</code></small></p>
     </div>
   </footer>
+
+  <!-- Modal para detalle de detección -->
+  <dialog id="detection-modal" class="modal" aria-labelledby="modal-title" aria-modal="true">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h3 id="modal-title">Detalle de Detección</h3>
+        <button class="modal-close" aria-label="Cerrar">&times;</button>
+      </header>
+      <div class="modal-body" id="modal-body">
+        <!-- Se llena dinámicamente -->
+      </div>
+    </div>
+  </dialog>
 
   <script src="js/app.js"></script>
 </body>

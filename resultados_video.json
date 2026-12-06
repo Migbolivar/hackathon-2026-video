@@ -1,13 +1,13 @@
 {
   "video": "video.mp4",
+  "video_anotado": "video_anotado.mp4",
   "total_frames": 8993,
   "fps": 29.97,
-  "frames_analizados": 1798,
   "cuentas": {
-    "carros": 5,
-    "motos": 5,
-    "autobuses": 4,
-    "personas": 3,
+    "carros": 8,
+    "motos": 7,
+    "autobuses": 3,
+    "personas": 17,
     "infracciones": 1
   }
 }
