@@ -27,6 +27,10 @@ wheels/
 # Datos generados del pipeline
 salida.json
 
+# Insumos del hackathon (no subir binarios grandes a Git)
+data/video.mp4
+data/*.pdf
+
 # IDE
 .vscode/*.code-workspace
 .idea/
