@@ -6,7 +6,7 @@ Pipeline de visión computacional para el Reto 1 del Hackathon IA 2026. Procesa 
 ## Estructura
 - `data/`: insumos del hackathon (video.mp4, enunciado.pdf)
 - `src/`: código fuente del pipeline
-- `docs/`: documentación Vibecoding (PRD, DESIGN, ARCHITECTURE, etc.)
+- `docs/`: documentación (PRD, DESIGN, ARCHITECTURE, etc.)
 - `salida.json`: archivo de entrega (generado automáticamente)
 
 ## Instalación

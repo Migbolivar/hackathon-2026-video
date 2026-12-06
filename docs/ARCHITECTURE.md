@@ -6,7 +6,7 @@ P1IA/
 ├── .github/workflows/validate.yml   # CI: validación automática
 ├── .vscode/                          # Configuración del editor
 ├── data/                             # Insumos del hackathon (video.mp4, enunciado.pdf)
-├── docs/                             # Documentación Vibecoding
+├── docs/                             # Documentación
 ├── src/                              # Código fuente
 │   ├── ingest_video.py               # Parte 1: detección y conteo
 │   ├── generate_salida.py            # Parte 2: armado de salida.json

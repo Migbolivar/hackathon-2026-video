@@ -11,7 +11,7 @@ P1IA/
 ├── data/
 │   ├── video.mp4                    # Insumo del hackathon
 │   └── IA_RETO_INDIVIDUAL_1_VIDEO_enunciado.pdf
-├── docs/                            # Documentación Vibecoding
+├── docs/                            # Documentación
 ├── src/                             # Código fuente
 ├── main.py                          # Orquestador
 ├── salida.json                      # Archivo de entrega (generado)
