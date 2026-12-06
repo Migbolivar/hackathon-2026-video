@@ -1,0 +1,13 @@
+{
+  "video": "video.mp4",
+  "total_frames": 8993,
+  "fps": 29.97,
+  "frames_analizados": 1798,
+  "cuentas": {
+    "carros": 5,
+    "motos": 5,
+    "autobuses": 4,
+    "personas": 3,
+    "infracciones": 1
+  }
+}
