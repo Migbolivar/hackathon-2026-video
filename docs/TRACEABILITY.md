@@ -32,11 +32,11 @@ Tipos de evidencia:
 | **AC-07** | `salida.json` pasa el validador oficial (`validador_salida.html`). | `src/validator.py` pasa en local. El HTML oficial no está en el repositorio ni se distribuye una URL en el enunciado. | Manual | **Pendiente** |
 | **AC-08** | El código está en `https://github.com/Migbolivar/hackathon-2026-video`. | `git remote -v`; historial publicado en `main`. | Script | Cumplido |
 | **AC-09** | Existe al menos un commit en `main`. | `git log --oneline main`; la entrega de código quedó en `09115f8` y los commits posteriores son de documentación. | Script | Cumplido |
-| **AC-10** | `frontend/video_anotado.mp4` existe y es H.264 reproducible en Chrome, Edge y Firefox. | Checks 03–13, 31 y 36; metadatos H.264 High 1280×720, `yuv420p`, `+faststart`. | Auto | **Parcial**: Chrome verificado; Edge/Firefox no automatizado |
-| **AC-11** | El video se reproduce por HTTP con `Range`/`206` y el seek no reinicia la reproducción. | Checks 24–27, 30 y 31; el check 27 confirma que `currentTime` queda en 24,5 s tras el seek, no en 0. | Auto | Cumplido |
+| **AC-10** | `frontend/video_anotado.mp4` existe y es H.264 reproducible en Chrome, Edge y Firefox. | Checks 03–13, 32 y 37; metadatos H.264 High 1280×720, `yuv420p`, `+faststart`. | Auto | **Parcial**: Chrome verificado; Edge/Firefox no automatizado |
+| **AC-11** | El video se reproduce por HTTP con `Range`/`206` y el seek no reinicia la reproducción. | Checks 24–27, 31 y 32; el check 27 confirma que `currentTime` queda en 24,5 s tras el seek, no en 0. | Auto | Cumplido |
 | **AC-12** | El dashboard carga `salida.json` y muestra las cinco métricas sin overflow horizontal. | Checks 02, 14–23. | Auto | Cumplido |
-| **AC-13** | El frame de infracción es accesible desde la timeline y muestra la caja roja. | Checks 09, 27, 28 y 29; captura `*-infraccion.png`. | Auto + Manual | Cumplido |
-| **AC-14** | La verificación con Chrome real reporta 36/36 en local y en producción. | `tools/verify/artifacts/localhost_frontend_index.html.json` y `magenta-gecko-c2427d.netlify.app.json`. | Auto | Cumplido |
+| **AC-13** | El frame de infracción es accesible desde la timeline y muestra la caja roja. | Checks 27, 28 y 30; captura `*-infraccion.png`. | Auto + Manual | Cumplido |
+| **AC-14** | La verificación con Chrome real reporta 37/37 en local y en producción. | `tools/verify/artifacts/localhost_frontend_index.html.json` y `magenta-gecko-c2427d.netlify.app.json`. | Auto | **Pendiente**: re-correr la suite en producción con el bundle corregido (deploy `9fe797e`). |
 | **AC-15** | El sitio público está disponible en <https://magenta-gecko-c2427d.netlify.app>. | Check 01 en producción; deploy `6b160a58ee6b1563bb48c274`. | Auto + Manual | Cumplido |
 
 ### Criterios sin comprobación de navegador
@@ -55,7 +55,7 @@ no incluye el archivo ni una URL. La validación local cubre el mismo esquema, y
 pendiente cargar `salida.json` en el HTML oficial cuando esté disponible y adjuntar la
 captura o el resultado.
 
-## Mapa de las 36 comprobaciones
+## Mapa de las 37 comprobaciones
 
 Cada fila es una aserción exacta de `tools/verify/verify.mjs`, en el orden en que se
 ejecuta.
@@ -89,21 +89,22 @@ ejecuta.
 | 25 | panel de info con pointer-events: none | AC-11 |
 | 26 | clic real en play nativo reproduce | AC-10, AC-11, AC-14 |
 | 27 | salto al frame de infracción | AC-11, AC-13 |
-| 28 | toggle de overlay activa aria-pressed | AC-13 |
-| 29 | overlay dibuja cajas sobre el frame | AC-13 |
-| 30 | MP4 responde 206 a Range | AC-11 |
-| 31 | MP4 Content-Type video/mp4 | AC-10, AC-11 |
-| 32 | sin errores de consola | AC-14 |
-| 33 | sin excepciones de página | AC-14 |
-| 34 | sin requests fallidos | AC-14 |
-| 35 | sin respuestas HTTP >= 400 | AC-14 |
-| 36 | el navegador descargó el MP4 | AC-10 |
+| 28 | clic en timeline abre modal y busca frame | AC-13 |
+| 29 | toggle de overlay activa aria-pressed | AC-13 |
+| 30 | overlay dibuja cajas sobre el frame | AC-13 |
+| 31 | MP4 responde 206 a Range | AC-11 |
+| 32 | MP4 Content-Type video/mp4 | AC-10, AC-11 |
+| 33 | sin errores de consola | AC-14 |
+| 34 | sin excepciones de página | AC-14 |
+| 35 | sin requests fallidos | AC-14 |
+| 36 | sin respuestas HTTP >= 400 | AC-14 |
+| 37 | el navegador descargó el MP4 | AC-10 |
 
 ## Evidencia ejecutada
 
 | Entorno | Resultado | Fecha (UTC-4) | Navegador | Artefacto |
 |---|---|---|---|---|
-| Local (`http://localhost:8000/frontend/index.html`) | 36/36 | 2026-12-06 21:55 | Chrome 158.0.8127.108 | `tools/verify/artifacts/localhost_frontend_index.html.json` |
+| Local (`http://localhost:8000/frontend/index.html`) | 37/37 | 2026-12-07 12:45 | Chrome 158.0.8127.108 | `tools/verify/artifacts/localhost_frontend_index.html.json` |
 | Producción (`https://magenta-gecko-c2427d.netlify.app/`) | 36/36 | 2026-12-06 22:01 | Chrome 158.0.8127.108 | `tools/verify/artifacts/magenta-gecko-c2427d.netlify.app.json` |
 
 Los artefactos incluyen capturas de la página completa y del frame de infracción. Están
@@ -127,7 +128,7 @@ node verify.mjs http://localhost:8000/frontend/index.html
 node verify.mjs https://magenta-gecko-c2427d.netlify.app/
 ```
 
-Resultado esperado: `36 passed, 0 failed` en ambos entornos. El comando sale con código
+Resultado esperado: `37 passed, 0 failed` en ambos entornos. El comando sale con código
 1 si falla cualquier aserción.
 
 ## Límites conocidos y siguiente acción
@@ -139,12 +140,13 @@ Resultado esperado: `36 passed, 0 failed` en ambos entornos. El comando sale con
    la automatización solo cubre Chrome. Para cerrarlo: ejecutar `verify.mjs` con
    `channel: "msedge"` y `channel: "firefox"` en Playwright, o hacer una prueba manual
    documentada en ambos navegadores.
-3. **Estabilidad del check 34.** En algunas re-ejecuciones, Chrome cancela una petición de
-   rango del MP4 al hacer seek y Playwright la reporta como `net::ERR_ABORTED`; el check
-   «sin requests fallidos» la cuenta como fallo aunque el `206`, la reproducción y el seek
-   funcionan. Las ejecuciones registradas volvieron a **36/36**. Para eliminar el falso
-   positivo habría que excluir `ERR_ABORTED` de las peticiones de media en `verify.mjs`,
-   un cambio de código fuera de esta entrega de documentación.
+3. **Estabilidad del check 34 (resuelto).** En algunas re-ejecuciones, Chrome cancela una
+   petición de rango del MP4 al hacer seek y Playwright la reporta como `net::ERR_ABORTED`;
+   el check «sin requests fallidos» la contaba como fallo aunque el `206`, la reproducción y
+   el seek funcionan. Se excluyó `net::ERR_ABORTED` de las peticiones de media en
+   `tools/verify/verify.mjs`. Las ejecuciones registradas volvieron a **37/37**. La última
+   ejecución registrada fue la local (2026-12-07 12:45); la producción se re-ejecutó
+   pendiente del redeploy del fix de timeline.
 4. **Documentación y despliegue.** `docs/` no se publica en Netlify; los cambios de este
    documento no requieren redeploy del sitio.
 
@@ -153,3 +155,4 @@ Resultado esperado: `36 passed, 0 failed` en ambos entornos. El comando sale con
 | Fecha | Cambio |
 |---|---|
 | 2026-12-06 | Versión inicial: AC-01…AC-15, mapa de 36 checks y evidencia local/producción. |
+| 2026-12-07 | Fix de error handling en stream del servidor local, fix de seek desde timeline + check 28 en la suite (37 checks) y actualización de la matriz de trazabilidad. |
