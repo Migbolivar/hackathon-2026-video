@@ -28,6 +28,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Ejecutar pipeline de video
+        if: ${{ hashFiles('data/video.mp4') != '' }}
         run: |
           python main.py
 
