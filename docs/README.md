@@ -96,5 +96,13 @@ npx netlify-cli deploy --prod --dir=frontend
 ```
 
 ## Documentación
-Ver carpeta `docs/` para PRD, DESIGN, ARCHITECTURE, TECH_STACK, TASKS, USER_FLOWS y
-ACCEPTANCE_CRITERIA.
+- [PRD.md](PRD.md) — problema, alcance y criterios de éxito
+- [DESIGN.md](DESIGN.md) — sistema visual y accesibilidad
+- [ARCHITECTURE.md](ARCHITECTURE.md) — pipeline, frontend y despliegue
+- [TECH_STACK.md](TECH_STACK.md) — tecnologías y versiones
+- [TASKS.md](TASKS.md) — tareas completadas
+- [USER_FLOWS.md](USER_FLOWS.md) — flujos de usuario
+- [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) — criterios AC-01…AC-15
+- [TRACEABILITY.md](TRACEABILITY.md) — criterio → evidencia → estado y mapa de los 36 checks
+- [DECISIONS.md](DECISIONS.md) — ADRs: TECH, ARC, DES, TEST y DEP
+- [LESSONS.md](LESSONS.md) — lecciones LL-001…LL-004

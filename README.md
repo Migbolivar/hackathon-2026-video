@@ -179,7 +179,10 @@ del HTML publicado por la organización.
 - [docs/TECH_STACK.md](docs/TECH_STACK.md) — tecnologías y versiones
 - [docs/TASKS.md](docs/TASKS.md) — tareas completadas
 - [docs/USER_FLOWS.md](docs/USER_FLOWS.md) — flujos de usuario
-- [docs/ACCEPTANCE_CRITERIA.md](docs/ACCEPTANCE_CRITERIA.md) — criterios de aceptación
+- [docs/ACCEPTANCE_CRITERIA.md](docs/ACCEPTANCE_CRITERIA.md) — criterios de aceptación AC-01…AC-15
+- [docs/TRACEABILITY.md](docs/TRACEABILITY.md) — criterio → evidencia → estado y mapa de los 36 checks
+- [docs/DECISIONS.md](docs/DECISIONS.md) — decisiones técnicas (ADRs)
+- [docs/LESSONS.md](docs/LESSONS.md) — lecciones aprendidas
 
 ## Notas
 
