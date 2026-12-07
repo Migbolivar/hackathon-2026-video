@@ -36,8 +36,8 @@
 ## Parte 6: Servidor local y verificación
 - [x] Implementar `tools/serve_local.mjs` con `Range`/`206`
 - [x] Implementar `tools/verify/verify.mjs` con Playwright + Chrome real
-- [x] 33/33 comprobaciones en local
-- [x] 33/33 comprobaciones en producción
+- [x] 36/36 comprobaciones en local
+- [x] 36/36 comprobaciones en producción
 
 ## Parte 7: GitHub, CI y despliegue
 - [x] Inicializar repositorio git local

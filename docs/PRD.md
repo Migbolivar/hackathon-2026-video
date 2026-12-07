@@ -54,4 +54,4 @@ Proveer un pipeline automatizado en Python que procese video, detecte objetos co
 - El repositorio en GitHub contiene código fuente, documentación, `salida.json` y el video.
 - Commit y push exitosos a `https://github.com/Migbolivar/hackathon-2026-video`.
 - La demo pública reproduce el video, muestra las métricas y permite llegar al frame de infracción.
-- La verificación automática con Chrome real reporta 33/33 comprobaciones en local y producción.
+- La verificación automática con Chrome real reporta 36/36 comprobaciones en local y producción.

@@ -216,6 +216,48 @@ try {
   check("5 métricas dentro del sidebar", layout.cards === 5 && layout.overflowCards === 0,
     { cards: layout.cards, overflowCards: layout.overflowCards, sidebarWidth: layout.sidebarWidth });
 
+  // Regresión: los clics deben llegar a la barra de controles nativa.
+  // Se pausa, se vuelve al inicio y se hace un clic real (no play() programático)
+  // sobre el botón de play de Chrome.
+  await page.evaluate(async () => {
+    const v = document.getElementById("video-player");
+    v.pause();
+    v.currentTime = 0;
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  });
+  await page.locator("#video-player").scrollIntoViewIfNeeded();
+  const videoBox = await page.locator("#video-player").boundingBox();
+  // dy=32 cae en el botón de play nativo; dy=24 ya es la barra de progreso.
+  const playPoint = { x: videoBox.x + 16, y: videoBox.y + videoBox.height - 32 };
+  // Mover el ratón sobre el video hace visibles los controles nativos.
+  await page.mouse.move(videoBox.x + videoBox.width / 2, videoBox.y + videoBox.height / 2);
+  await page.waitForTimeout(300);
+
+  const hitTarget = await page.evaluate(([x, y]) => {
+    const el = document.elementFromPoint(x, y);
+    const overlay = document.getElementById("video-overlay");
+    const video = document.getElementById("video-player");
+    return {
+      tag: el?.tagName || null,
+      id: el?.id || null,
+      overlayPointerEvents: getComputedStyle(overlay).pointerEvents,
+      overlayBottom: overlay.getBoundingClientRect().bottom,
+      videoBottom: video.getBoundingClientRect().bottom,
+    };
+  }, [playPoint.x, playPoint.y]);
+  check("el panel de info no tapa los controles", hitTarget.tag === "VIDEO", hitTarget);
+  check("panel de info con pointer-events: none",
+    hitTarget.overlayPointerEvents === "none", hitTarget.overlayPointerEvents);
+
+  await page.mouse.click(playPoint.x, playPoint.y);
+  await page.waitForTimeout(1500);
+  const nativePlay = await page.evaluate(() => {
+    const v = document.getElementById("video-player");
+    return { paused: v.paused, currentTime: Number(v.currentTime.toFixed(2)) };
+  });
+  check("clic real en play nativo reproduce",
+    nativePlay.paused === false && nativePlay.currentTime > 0.2, nativePlay);
+
   // Pausa para no seguir descargando y salta al frame de la infracción (24,5 s).
   await page.evaluate(async () => {
     const v = document.getElementById("video-player");
@@ -299,6 +341,8 @@ try {
     layout,
     infraction,
     overlay,
+    nativePlay,
+    hitTarget,
     range: rangeCheck,
     mediaResponses,
     consoleErrors,

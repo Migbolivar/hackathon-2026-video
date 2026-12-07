@@ -19,7 +19,7 @@ de un video anotado reproducible en el navegador.
 | Infracciones | 1 (desde el frame 731, t = 24,39 s) |
 | Procesamiento | 1.324,73 s en CPU (~6,8 FPS) |
 | Video anotado | H.264 High, 1280x720, yuv420p, `+faststart`, 51,7 MB |
-| Verificación | 33/33 comprobaciones con Chrome real (local y producción) |
+| Verificación | 36/36 comprobaciones con Chrome real (local y producción) |
 
 Los conteos son **máximos simultáneos por frame**, no el total de objetos únicos.
 
@@ -75,7 +75,7 @@ node verify.mjs http://localhost:8000/frontend/index.html
 node verify.mjs https://magenta-gecko-c2427d.netlify.app/
 ```
 
-Resultado esperado: `33 passed, 0 failed`. Las capturas y el JSON de evidencia quedan
+Resultado esperado: `36 passed, 0 failed`. Las capturas y el JSON de evidencia quedan
 en `tools/verify/artifacts/` (ignorado por Git).
 
 ## Validación

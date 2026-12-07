@@ -21,7 +21,7 @@ P1IA/
 │   └── generate_salida.py            # Pipeline anterior (referencia)
 ├── tools/
 │   ├── serve_local.mjs               # Servidor estático con Range/206
-│   └── verify/                       # Playwright + Chrome real (33 aserciones)
+│   └── verify/                       # Playwright + Chrome real (36 aserciones)
 ├── main.py                           # Orquestador del pipeline
 ├── salida.json                       # Archivo de entrega (generado)
 ├── netlify.toml                      # Publicación de frontend/
@@ -111,6 +111,6 @@ Variables en `.env.example` (placeholder para futuras extensiones). El deploy us
 
 ## Pruebas y despliegue
 - Prueba manual: `python main.py` y revisar `salida.json`.
-- Prueba de navegador: `node tools/serve_local.mjs` + `verify.mjs` (33/33).
+- Prueba de navegador: `node tools/serve_local.mjs` + `verify.mjs` (36/36).
 - CI: GitHub Actions valida en cada push.
 - Despliegue: `npx netlify-cli deploy --prod --dir=frontend`.

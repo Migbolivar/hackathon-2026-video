@@ -326,14 +326,9 @@
       if (STATE.chartInstance) STATE.chartInstance.resize();
     });
 
-    // Click on video -> seek to time
-    video.addEventListener("click", (e) => {
-      if (e.target === video) {
-        const rect = video.getBoundingClientRect();
-        const pct = (e.clientX - rect.left) / rect.width;
-        video.currentTime = pct * video.duration;
-      }
-    });
+    // El clic sobre el video lo gestiona el reproductor nativo:
+    // reproduce/pausa sin saltar a la posición del cursor. Para buscar un
+    // instante concreto están la barra de progreso y la timeline.
   }
 
   function updateOverlay() {

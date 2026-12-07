@@ -35,7 +35,7 @@
 - **Procesamiento**: lectura de video y detección
 - **Salida**: `salida.json` y video anotado generados
 - **Validación**: verificación de esquema
-- **Verificación**: Playwright + Chrome real (33 aserciones)
+- **Verificación**: Playwright + Chrome real (36 aserciones)
 - **Fin**: listo para entregar o demostrar
 
 ## Puntos de decisión

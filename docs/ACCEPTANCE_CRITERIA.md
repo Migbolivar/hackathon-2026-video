@@ -17,5 +17,5 @@ El reto se considera completo cuando se cumplen todas las siguientes condiciones
 11. El video se reproduce por HTTP con `Range`/`206` y el seek no reinicia la reproducción.
 12. El dashboard carga `salida.json` y muestra las cinco métricas sin overflow horizontal.
 13. El frame de infracción es accesible desde la timeline y muestra la caja roja.
-14. La verificación automática con Chrome real reporta 33/33 en local y en producción.
+14. La verificación automática con Chrome real reporta 36/36 en local y en producción.
 15. El sitio público está disponible en <https://magenta-gecko-c2427d.netlify.app>.

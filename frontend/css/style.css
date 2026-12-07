@@ -546,7 +546,8 @@ code, pre { font-family: var(--font-mono); }
 
 .video-overlay-info {
   position: absolute;
-  bottom: var(--space-4);
+  /* Deja libre la barra de controles nativa (play, progreso, volumen). */
+  bottom: calc(var(--space-4) + 56px);
   left: var(--space-4);
   right: var(--space-4);
   display: flex;
@@ -556,6 +557,8 @@ code, pre { font-family: var(--font-mono); }
   border-radius: var(--radius-md);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
+  /* Los clics atraviesan el panel y llegan al video y a sus controles. */
+  pointer-events: none;
 }
 
 .overlay-item {
