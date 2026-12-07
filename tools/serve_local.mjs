@@ -144,6 +144,7 @@ const server = http.createServer((req, res) => {
   }
 });
 
-server.listen(port, "0.0.0.0", () => {
-  console.log(`Servidor local: http://localhost:${port}/frontend/index.html (root: ${root})`);
+const host = process.env.HOST || "127.0.0.1";
+server.listen(port, host, () => {
+  console.log(`Servidor local: http://${host}:${port}/frontend/index.html (root: ${root})`);
 });

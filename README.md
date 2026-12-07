@@ -184,6 +184,14 @@ del HTML publicado por la organización.
 - [docs/DECISIONS.md](docs/DECISIONS.md) — decisiones técnicas (ADRs)
 - [docs/LESSONS.md](docs/LESSONS.md) — lecciones aprendidas
 
+## Seguridad (hardening)
+
+- `netlify.toml`: CSP restrictiva, `X-Frame-Options: DENY`, `Permissions-Policy`, HSTS.
+- Frontend: escape defensivo de valores dinámicos renderizados desde `salida.json`; sin estado global expuesto.
+- `tools/serve_local.mjs`: bind por defecto a `127.0.0.1`.
+- Dependencias Python: `requirements.lock` (versiones pineadas) usado por CI/pip-audit.
+- Prueba de regresión: `python3 tests/test_security_config.py`.
+
 ## Notas
 
 - `data/video.mp4` no se versiona por tamaño; `salida.json` sí es parte del entregable.
@@ -192,3 +200,4 @@ del HTML publicado por la organización.
   y Safari.
 - Los artefactos de verificación (`tools/verify/artifacts/`) y `node_modules/` no se
   versionan.
+- Los pesos `*.pt` se descargan automáticamente (no se versionan).

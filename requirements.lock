@@ -1,0 +1,4 @@
+# Pinned dependencies (generated from working environment)
+opencv-python-headless==5.1.0.95
+ultralytics==8.4.230
+python-dateutil==4.0.0

@@ -324,3 +324,11 @@ Si el proyecto evoluciona y se quiere estructurar desarrollo asistido por IA:
 - **Contexto**: el campo oficial `cuentas` del esquema reporta máximos simultáneos por frame. Esto genera confusión frente al total de objetos únicos en el video.
 - **Decisión**: mantener `cuentas` como máximo simultáneo (cumplimiento del esquema) y agregar campos extra de auditoría: `conteos_unicos_estimados` (tracks únicos aproximados) y `resumen_infracciones`/`eventos_infraccion` (deduplicados por track+tipo).
 - **Consecuencias**: el entregable sigue siendo válido para el validador; los reportes deben aclarar explícitamente la semántica para evitar lecturas erróneas.
+
+
+## ADR-010 — Hardening de seguridad previo a publicación
+
+- **Estado**: Aceptada (2026-12-07)
+- **Contexto**: auditoría de seguridad del propio código/config antes de publicar (sin pruebas activas contra producción).
+- **Decisión**: CSP + headers de seguridad en Netlify; escape defensivo de datos dinámicos en frontend; bind local a 127.0.0.1; lock de dependencias Python usado en CI; pesos YOLO fuera de tracking; prueba de regresión `tests/test_security_config.py`.
+- **Consecuencias**: menor superficie XSS/clickjacking/config drift; la insignia Netlify free puede quedar bloqueada por CSP (aceptado).

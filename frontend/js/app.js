@@ -102,6 +102,13 @@
       : `${m}:${sec.toString().padStart(2, "0")}`;
   };
 
+  const esc = (v) => String(v ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
   const toast = (msg, type = "info") => {
     const container = document.querySelector(".toast-container") || (() => {
       const c = document.createElement("div");
@@ -474,14 +481,14 @@
     }
 
     els.timelineContainer.innerHTML = events.slice(0, MAX_TIMELINE_EVENTS).map((evt, idx) => `
-      <div class="timeline-event" data-index="${idx}" data-time="${evt.time}" role="listitem" tabindex="0">
+      <div class="timeline-event" data-index="${idx}" data-time="${esc(evt.time)}" role="listitem" tabindex="0">
         <div class="timeline-marker" style="--event-color: ${evt.hasInfraccion ? '#ef4444' : 'var(--accent-primary)'}"></div>
         <div class="timeline-content">
-          <div class="timeline-time">${fmtTime(evt.time)} (Frame ${evt.frame})</div>
+          <div class="timeline-time">${fmtTime(Number(evt.time))} (Frame ${esc(evt.frame)})</div>
           <div class="timeline-detections">
             ${evt.detections.map(d => `
-              <span class="detection-tag ${d.infraccion ? 'infraccion' : ''}" style="border-color: ${CLASS_COLORS[d.clase] || '#666'}">
-                ${CLASS_LABELS[d.clase] || d.clase} ${d.confianza.toFixed(2)}
+              <span class="detection-tag ${d.infraccion ? 'infraccion' : ''}" style="border-color: ${esc(CLASS_COLORS[d.clase] || '#666')}">
+                ${esc(CLASS_LABELS[d.clase] || d.clase)} ${Number(d.confianza).toFixed(2)}
               </span>
             `).join("")}
           </div>
@@ -503,8 +510,8 @@
 
     const detectionsHtml = event.detections.map(d => `
       <div class="detail-row">
-        <span class="detail-label">${CLASS_LABELS[d.clase] || d.clase}</span>
-        <span class="detail-value">${d.confianza.toFixed(3)} ${d.infraccion ? "🚨 INFRACCIÓN" : ""}</span>
+        <span class="detail-label">${esc(CLASS_LABELS[d.clase] || d.clase)}</span>
+        <span class="detail-value">${Number(d.confianza).toFixed(3)} ${d.infraccion ? "🚨 INFRACCIÓN" : ""}</span>
       </div>
     `).join("");
 
@@ -512,15 +519,15 @@
       <div class="modal-detail">
         <div class="detail-row">
           <span class="detail-label">Tiempo</span>
-          <span class="detail-value">${fmtTime(event.time)}</span>
+          <span class="detail-value">${fmtTime(Number(event.time))}</span>
         </div>
         <div class="detail-row">
           <span class="detail-label">Frame</span>
-          <span class="detail-value">${event.frame}</span>
+          <span class="detail-value">${esc(event.frame)}</span>
         </div>
         <div class="detail-row">
           <span class="detail-label">Total objetos</span>
-          <span class="detail-value">${event.detections.length}</span>
+          <span class="detail-value">${Number(event.detections.length)}</span>
         </div>
         ${detectionsHtml}
       </div>
@@ -589,8 +596,8 @@
     if (els.chartDataBody) {
       els.chartDataBody.innerHTML = values.map((v, i) => `
         <tr>
-          <th scope="row">${labels[i]}</th>
-          <td>${v}</td>
+          <th scope="row">${esc(labels[i])}</th>
+          <td>${esc(v)}</td>
         </tr>
       `).join("");
     }
@@ -631,8 +638,5 @@
   } else {
     loadData();
   }
-
-  // Expose for debugging
-  window.APP_STATE = STATE;
 
 })();
