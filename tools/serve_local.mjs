@@ -121,7 +121,12 @@ const server = http.createServer((req, res) => {
     if (req.method === "HEAD") {
       res.end();
     } else {
-      createReadStream(filePath, { start, end }).pipe(res);
+      const stream = createReadStream(filePath, { start, end });
+      stream.on("error", (err) => {
+        console.error(`Error streaming ${filePath}:`, err);
+        res.destroy(err);
+      });
+      stream.pipe(res);
     }
     return;
   }
@@ -130,7 +135,12 @@ const server = http.createServer((req, res) => {
   if (req.method === "HEAD") {
     res.end();
   } else {
-    createReadStream(filePath).pipe(res);
+    const stream = createReadStream(filePath);
+    stream.on("error", (err) => {
+      console.error(`Error streaming ${filePath}:`, err);
+      res.destroy(err);
+    });
+    stream.pipe(res);
   }
 });
 
