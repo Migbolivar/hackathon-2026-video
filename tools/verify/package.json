@@ -1,0 +1,13 @@
+{
+  "name": "verify-video-deploy",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Verificación con navegador real del video anotado y del frontend",
+  "scripts": {
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.65.2"
+  }
+}

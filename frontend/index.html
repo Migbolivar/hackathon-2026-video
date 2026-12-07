@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reto 1 — Video | Hackathon IA 2026</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%2322d3ee'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
@@ -62,6 +63,9 @@
           <h2 id="video-title" class="panel-title">Video Anotado por IA</h2>
           <div class="video-controls">
             <span class="fps-badge" id="fps-display">— FPS</span>
+            <button class="btn-icon" id="btn-overlay" aria-pressed="false" aria-label="Mostrar cajas interactivas" title="Mostrar cajas interactivas">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+            </button>
             <button class="btn-icon" id="btn-fullscreen" aria-label="Pantalla completa" title="Pantalla completa">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
             </button>
@@ -69,9 +73,8 @@
         </header>
         <div class="video-wrapper">
           <div class="video-container">
-            <video id="video-player" controls preload="metadata" poster="video_anotado_netlify.mp4" playsinline>
-              <source src="video_anotado_netlify.mp4" type="video/mp4">
-              <source src="../data/video.mp4" type="video/mp4">
+            <video id="video-player" controls preload="auto" poster="poster.jpg" width="1280" height="720" playsinline>
+              <source src="video_anotado.mp4" type="video/mp4">
               Tu navegador no soporta reproducción de video.
             </video>
             <!-- Overlay canvas para detecciones interactivas -->
@@ -92,7 +95,8 @@
             </div>
           </div>
           <figcaption class="video-caption">Video procesado con YOLOv8n — bounding boxes, etiquetas y detección de infracciones (vehículos rojos)</figcaption>
-        </section>
+        </div>
+      </section>
 
       <!-- Panel Derecho: Métricas + Gráfico + Timeline -->
       <aside class="panel sidebar" aria-labelledby="sidebar-title">

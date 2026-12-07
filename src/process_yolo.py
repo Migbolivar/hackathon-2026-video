@@ -12,6 +12,8 @@ Clases COCO relevantes:
 """
 
 import json
+import os
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -52,6 +54,34 @@ COLORS = {
 
 # Offset Venezuela
 OFFSET_VE = timedelta(hours=-4)
+
+
+def git_value(*args: str) -> str:
+    """Devuelve la salida de git o cadena vacía si no hay repositorio."""
+    try:
+        return subprocess.check_output(
+            ["git", *args], cwd=BASE_DIR, text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+
+
+def repo_slug() -> str:
+    """Obtiene owner/repo desde GITHUB_REPOSITORY o desde el remote origin."""
+    env_repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if env_repo:
+        return env_repo
+
+    remote = git_value("config", "--get", "remote.origin.url")
+    if remote:
+        slug = remote.removesuffix(".git")
+        if "github.com/" in slug:
+            slug = slug.split("github.com/", 1)[1]
+        elif "github.com:" in slug:
+            slug = slug.split("github.com:", 1)[1]
+        return slug
+
+    return "Migbolivar/hackathon-2026-video"
 
 
 def detectar_color_rojo(frame, bbox):
@@ -129,6 +159,7 @@ def main():
     all_detections = []
     
     start_time = time.time()
+    inicio_dt = datetime.now(timezone(OFFSET_VE))
     frame_idx = 0
     processed = 0
     
@@ -225,18 +256,17 @@ def main():
     print(f"    Máximos simultáneos: {max_counts}")
     
     # Generar salida.json con esquema oficial
-    ahora = datetime.now(timezone(OFFSET_VE))
-    fin = ahora + timedelta(seconds=1)
+    fin_dt = datetime.now(timezone(OFFSET_VE))
     
     salida = {
         "reto": "video",
-        "repositorio": "hackathon-ia/participante-017",
-        "commit": "0" * 40,
-        "inicio": ahora.isoformat(),
-        "fin": fin.isoformat(),
+        "repositorio": repo_slug(),
+        "commit": git_value("rev-parse", "HEAD") or "0" * 40,
+        "inicio": inicio_dt.isoformat(),
+        "fin": fin_dt.isoformat(),
         "procesados": [{
             "archivo": "video.mp4",
-            "hora": ahora.isoformat()
+            "hora": inicio_dt.isoformat()
         }],
         "cuentas": max_counts,
         "metadatos_procesamiento": {

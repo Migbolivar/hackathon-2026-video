@@ -1,38 +1,86 @@
 # README — Reto 1: Video
 
 ## Descripción
-Pipeline de visión computacional para el Reto 1 del Hackathon IA 2026. Procesa `video.mp4`, detecta y cuenta vehículos, personas e infracciones, y genera `salida.json` con el esquema oficial del validador.
+Pipeline de visión computacional y dashboard web para el Reto 1 del Hackathon IA 2026.
+Procesa `data/video.mp4`, detecta carros, motos, autobuses, personas e infracciones
+(vehículos rojos), y genera `salida.json` con el esquema oficial del validador, además
+de un video anotado reproducible en el navegador.
+
+**Demo:** <https://magenta-gecko-c2427d.netlify.app>
+
+## Resultado
+| Métrica | Valor |
+|---|---|
+| Frames procesados | 8.993 (29,97 FPS, 300,07 s) |
+| Carros | 8 |
+| Motos | 7 |
+| Autobuses | 3 |
+| Personas | 17 |
+| Infracciones | 1 (desde el frame 731, t = 24,39 s) |
+| Procesamiento | 1.324,73 s en CPU (~6,8 FPS) |
+| Video anotado | H.264 High, 1280x720, yuv420p, `+faststart`, 51,7 MB |
+| Verificación | 33/33 comprobaciones con Chrome real (local y producción) |
+
+Los conteos son **máximos simultáneos por frame**, no el total de objetos únicos.
 
 ## Estructura
-- `data/`: insumos del hackathon (video.mp4, enunciado.pdf)
-- `src/`: código fuente del pipeline
+- `data/`: insumos del hackathon (`video.mp4`, enunciado)
+- `src/`: pipeline (`process_yolo.py`, `render_annotated.py`, `validator.py`)
+- `frontend/`: dashboard, video H.264, póster y copia de `salida.json`
+- `tools/`: servidor local con Range y verificación con Playwright
 - `docs/`: documentación (PRD, DESIGN, ARCHITECTURE, etc.)
-- `salida.json`: archivo de entrega (generado automáticamente)
+- `salida.json`: archivo de entrega (generado)
 
 ## Instalación
 ```bash
-# 1. Clonar el repositorio
 git clone https://github.com/Migbolivar/hackathon-2026-video.git
 cd hackathon-2026-video
 
-# 2. Crear entorno virtual
 python -m venv .venv
-source .venv/bin/activate   # Linux/Mac
+source .venv/bin/activate   # Linux/macOS
 # .venv\Scripts\activate    # Windows
 
-# 3. Instalar dependencias
 pip install -r requirements.txt
 ```
+
+Requiere además `ffmpeg` en el `PATH` y Node.js 20+ para el servidor local y la
+verificación.
 
 ## Uso
 ```bash
 python main.py
 ```
 
-Esto generará `salida.json` en la raíz del proyecto.
+Esto ejecuta `src/process_yolo.py` (detección YOLOv8 + `salida.json`) y
+`src/validator.py` (esquema oficial). El video web se genera aparte, sin repetir YOLO:
+
+```bash
+python src/render_annotated.py --crf 31
+```
+
+## Frontend local
+No abras `frontend/index.html` con `file:///`: el `fetch` de `/salida.json` y el seek
+del video fallan. Usa el servidor con soporte `Range`/`206`:
+
+```bash
+node tools/serve_local.mjs
+# http://localhost:8000/frontend/index.html
+```
+
+## Verificación
+```bash
+cd tools/verify
+npm install
+node verify.mjs http://localhost:8000/frontend/index.html
+node verify.mjs https://magenta-gecko-c2427d.netlify.app/
+```
+
+Resultado esperado: `33 passed, 0 failed`. Las capturas y el JSON de evidencia quedan
+en `tools/verify/artifacts/` (ignorado por Git).
 
 ## Validación
-Abrir `validador_salida.html` en el navegador y cargar `salida.json` para verificar el formato.
+`python src/validator.py` valida el esquema local. También puedes cargar `salida.json`
+en el validador oficial del hackatón si dispones del HTML publicado por la organización.
 
 ## Despliegue a GitHub
 ```bash
@@ -41,5 +89,12 @@ git commit -m "mensaje descriptivo"
 git push origin main
 ```
 
+El sitio se publica desde `frontend/` con `netlify.toml`:
+
+```bash
+npx netlify-cli deploy --prod --dir=frontend
+```
+
 ## Documentación
-Ver carpeta `docs/` para PRD, DESIGN, ARCHITECTURE, TECH_STACK, TASKS, USER_FLOWS y ACCEPTANCE_CRITERIA.
+Ver carpeta `docs/` para PRD, DESIGN, ARCHITECTURE, TECH_STACK, TASKS, USER_FLOWS y
+ACCEPTANCE_CRITERIA.

@@ -24,12 +24,22 @@ wheels/
 .installed.cfg
 *.egg
 
-# Datos generados del pipeline
+# Datos generados del pipeline (se versionan el entregable y la copia del frontend)
 salida.json
+!/salida.json
+!frontend/salida.json
 
 # Insumos del hackathon (no subir binarios grandes a Git)
 data/video.mp4
 data/*.pdf
+
+# Netlify y verificación
+.netlify/
+tools/verify/node_modules/
+tools/verify/artifacts/
+
+# Skill local sin licencia propia (no forma parte del entregable)
+.agents/skills/ui-ux-pro-max/
 
 # IDE
 .vscode/*.code-workspace

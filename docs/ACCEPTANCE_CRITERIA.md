@@ -11,3 +11,11 @@ El reto se considera completo cuando se cumplen todas las siguientes condiciones
 7. `salida.json` pasa la validación del validador oficial (`validador_salida.html`).
 8. El código fuente está subido a `https://github.com/Migbolivar/hackathon-2026-video`.
 9. Existe al menos un commit en la rama `main`.
+
+## Criterios adicionales entregados
+10. `frontend/video_anotado.mp4` existe y es H.264 reproducible en Chrome, Edge y Firefox.
+11. El video se reproduce por HTTP con `Range`/`206` y el seek no reinicia la reproducción.
+12. El dashboard carga `salida.json` y muestra las cinco métricas sin overflow horizontal.
+13. El frame de infracción es accesible desde la timeline y muestra la caja roja.
+14. La verificación automática con Chrome real reporta 33/33 en local y en producción.
+15. El sitio público está disponible en <https://magenta-gecko-c2427d.netlify.app>.

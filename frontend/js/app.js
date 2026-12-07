@@ -20,6 +20,7 @@
     chartInstance: null,
     overlayCtx: null,
     overlayScale: { x: 1, y: 1 },
+    showOverlay: false,
   };
 
   const CLASS_COLORS = {
@@ -57,6 +58,7 @@
     frameCount: document.getElementById("frame-count"),
     fpsDisplay: document.getElementById("fps-display"),
     btnFullscreen: document.getElementById("btn-fullscreen"),
+    btnOverlay: document.getElementById("btn-overlay"),
 
     // Metrics
     metricsGrid: document.getElementById("metrics-grid"),
@@ -247,6 +249,15 @@
       if (wrapper.requestFullscreen) wrapper.requestFullscreen();
     });
 
+    // Toggle de cajas interactivas (el video ya trae las cajas dibujadas)
+    els.btnOverlay?.addEventListener("click", () => {
+      STATE.showOverlay = !STATE.showOverlay;
+      els.btnOverlay.setAttribute("aria-pressed", String(STATE.showOverlay));
+      els.btnOverlay.classList.toggle("active", STATE.showOverlay);
+      updateOverlay();
+      toast(STATE.showOverlay ? "Cajas interactivas activadas" : "Cajas interactivas desactivadas");
+    });
+
     // Modal close
     els.modalClose?.addEventListener("click", () => closeModal());
     els.modal?.addEventListener("click", (e) => {
@@ -294,6 +305,14 @@
       els.fpsDisplay.textContent = `${video.duration ? Math.round(video.duration) : "—"}s`;
     });
 
+    // salida.json puede tardar más que los metadatos del video: si ya están
+    // listos, inicializa el canvas y los contadores sin esperar otro evento.
+    if (video.readyState >= 1) {
+      resizeCanvas();
+      els.fpsDisplay.textContent = `${video.duration ? Math.round(video.duration) : "—"}s`;
+      updateOverlay();
+    }
+
     video.addEventListener("timeupdate", () => {
       updateOverlay();
       updateTimelineProgress();
@@ -318,13 +337,14 @@
   }
 
   function updateOverlay() {
-    const { ctx } = STATE;
+    const ctx = STATE.overlayCtx;
     if (!ctx || !STATE.data) return;
 
     const video = els.video;
     const currentTime = video.currentTime;
     const fps = STATE.data.metadatos_procesamiento?.fps_video || 30;
-    const frameIdx = Math.floor(currentTime * fps);
+    // salida.json numera los frames desde 1: el frame 1 es el primer frame del video.
+    const frameIdx = Math.min(STATE.totalFrames || Infinity, Math.round(currentTime * fps) + 1);
 
     // Find detections for current frame
     const frameData = STATE.detections.find(d => d.frame === frameIdx) ||
@@ -337,14 +357,34 @@
       Object.values(frameData.conteos).reduce((a,b)=>a+b,0) : 0;
     els.frameCount.textContent = frameCount;
 
-    // Draw bounding boxes on canvas
-    if (!frameData?.detecciones?.length) return;
-
-    const rect = els.video.getBoundingClientRect();
-    const scaleX = rect.width / els.video.videoWidth;
-    const scaleY = rect.height / els.video.videoHeight;
-
+    const rect = video.getBoundingClientRect();
     ctx.clearRect(0, 0, rect.width, rect.height);
+
+    // El video ya trae las cajas dibujadas; el canvas es opcional.
+    if (!STATE.showOverlay || !frameData?.detecciones?.length) return;
+
+    // Las bbox están en la resolución original (1920x1088), no en la del MP4 720p.
+    const [srcW, srcH] = (STATE.data.metadatos_procesamiento?.resolucion ||
+      `${video.videoWidth}x${video.videoHeight}`).split("x").map(Number);
+
+    // Área real del video dentro del contenedor (object-fit: contain).
+    const videoAspect = video.videoWidth / video.videoHeight;
+    const rectAspect = rect.width / rect.height;
+    let displayW = rect.width;
+    let displayH = rect.height;
+    let offsetX = 0;
+    let offsetY = 0;
+    if (rectAspect > videoAspect) {
+      displayW = rect.height * videoAspect;
+      offsetX = (rect.width - displayW) / 2;
+    } else {
+      displayH = rect.width / videoAspect;
+      offsetY = (rect.height - displayH) / 2;
+    }
+
+    const scaleX = displayW / srcW;
+    const scaleY = displayH / srcH;
+
     ctx.lineWidth = 2;
     ctx.font = "12px Inter, sans-serif";
 
@@ -353,10 +393,10 @@
       const color = CLASS_COLORS[det.clase] || "#fff";
 
       // Scale to display coordinates
-      const dx1 = x1 * scaleX;
-      const dy1 = y1 * scaleY;
-      const dx2 = x2 * scaleX;
-      const dy2 = y2 * scaleY;
+      const dx1 = offsetX + x1 * scaleX;
+      const dy1 = offsetY + y1 * scaleY;
+      const dx2 = offsetX + x2 * scaleX;
+      const dy2 = offsetY + y2 * scaleY;
       const dw = dx2 - dx1;
       const dh = dy2 - dy1;
 
@@ -370,13 +410,15 @@
       const metrics = ctx.measureText(label);
       const tw = metrics.width + 8;
       const th = 20;
+      const labelX = Math.min(Math.max(0, dx1), Math.max(0, rect.width - tw - 2));
+      const labelY = Math.max(th + 4, dy1);
 
       ctx.fillStyle = det.infraccion ? "#ef4444" : color;
-      ctx.fillRect(dx1, dy1 - th - 4, tw, th + 4);
+      ctx.fillRect(labelX, labelY - th - 4, tw, th + 4);
 
       // Label text
       ctx.fillStyle = "#fff";
-      ctx.fillText(label, dx1 + 4, dy1 - 6);
+      ctx.fillText(label, labelX + 4, labelY - 6);
     });
   }
 
