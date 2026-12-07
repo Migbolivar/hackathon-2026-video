@@ -72,7 +72,11 @@ try {
   });
   page.on("pageerror", (err) => pageErrors.push(err.message));
   page.on("requestfailed", (req) => {
-    failedRequests.push({ url: req.url(), error: req.failure()?.errorText || "unknown" });
+    const errorText = req.failure()?.errorText || "unknown";
+    // net::ERR_ABORTED es esperado al superseder una petición Range en curso (p.ej. nuevo seek).
+    const isMediaAbort = /video_anotado\.mp4|poster\.jpg|salida\.json/.test(req.url()) && errorText === "net::ERR_ABORTED";
+    if (isMediaAbort) return;
+    failedRequests.push({ url: req.url(), error: errorText });
   });
   page.on("response", (res) => {
     const url = res.url();
@@ -276,6 +280,34 @@ try {
     objectLabel: document.getElementById("frame-count")?.textContent?.trim(),
   }));
   check("salto al frame de infracción", Math.abs(infraction.currentTime - 24.5) < 0.5, infraction);
+
+  // Regresión: clic en un evento de la timeline abre el modal y hace seek al frame.
+  const lastEvent = page.locator(".timeline-event").last();
+  const lastEventTime = Number(await lastEvent.getAttribute("data-time"));
+  await lastEvent.click();
+  await page.waitForFunction(
+    (t) => {
+      const modal = document.getElementById("detection-modal");
+      const v = document.getElementById("video-player");
+      return Boolean(modal?.open) && Math.abs(v.currentTime - t) < 0.5;
+    },
+    lastEventTime,
+    { timeout: 15000 }
+  );
+  const timelineClick = await page.evaluate(() => {
+    const modal = document.getElementById("detection-modal");
+    const v = document.getElementById("video-player");
+    return { modalOpen: modal ? modal.open : null, currentTime: v.currentTime };
+  });
+  check("clic en timeline abre modal y busca frame",
+    Boolean(timelineClick.modalOpen) && Math.abs(timelineClick.currentTime - lastEventTime) < 0.5,
+    { ...timelineClick, lastEventTime });
+
+  // Cerrar el modal para no bloquear interacciones posteriores del suite.
+  await page.evaluate(() => {
+    const modal = document.getElementById("detection-modal");
+    if (modal?.open) modal.close();
+  });
 
   const pageScreenshot = resolve(artifactDir, `${slug}-page.png`);
   const videoScreenshot = resolve(artifactDir, `${slug}-infraccion.png`);

@@ -21,6 +21,7 @@
     overlayCtx: null,
     overlayScale: { x: 1, y: 1 },
     showOverlay: false,
+    timelineEvents: [],
   };
 
   const CLASS_COLORS = {
@@ -446,6 +447,7 @@
     });
 
     // Render timeline
+    STATE.timelineEvents = events;
     renderTimeline(events);
 
     // Slider
@@ -527,7 +529,7 @@
 
     // Highlight in timeline
     document.querySelectorAll(".timeline-event").forEach(el => {
-      el.classList.toggle("selected", el.dataset.index == events.indexOf(event));
+      el.classList.toggle("selected", el.dataset.index == STATE.timelineEvents.indexOf(event));
     });
 
     // Seek video to event time
