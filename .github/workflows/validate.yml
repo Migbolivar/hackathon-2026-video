@@ -9,6 +9,8 @@ on:
 jobs:
   validar:
     runs-on: ubuntu-latest
+    env:
+      HAS_NETLIFY_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN != '' }}
 
     steps:
       - name: Checkout repositorio
@@ -44,3 +46,12 @@ jobs:
           pip install pip-audit
           pip install -r requirements.txt
           pip-audit -r requirements.txt
+
+      - name: Deploy a Netlify
+        if: ${{ env.HAS_NETLIFY_TOKEN == 'true' }}
+        run: |
+          npm install -g netlify-cli
+          netlify deploy --prod --auth=$NETLIFY_AUTH_TOKEN --site=$NETLIFY_SITE_ID
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
