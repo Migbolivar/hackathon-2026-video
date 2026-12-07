@@ -287,3 +287,32 @@ Publicar **solo `frontend/`** en Netlify con `netlify.toml`, usando
 | DES-001 | Overlay no interactivo | `frontend/css/style.css`, `frontend/js/app.js` |
 | TEST-001 | Playwright + Chrome real | `tools/verify/verify.mjs` |
 | DEP-001 | Deploy Netlify desde `frontend/` | `netlify.toml` |
+
+---
+
+## ADR-008: No adoptar awslabs/aidlc-workflows (AI-DLC)
+
+**Fecha:** 2026-12-07  
+**Estado:** Aceptado (no aplicable)
+
+### Contexto
+Se evaluó `awslabs/aidlc-workflows` (AI-Driven Development Life Cycle) como posible framework para estructurar el desarrollo asistido por IA en el proyecto.
+
+### Decisión
+**No adoptar / no instalar.**
+
+### Razones
+1. **Alcance incorrecto**: AI-DLC es un framework para *estructurar el desarrollo de software asistido por IA* (workflow profiles: Classic, Feature, Bugfix, Infra, etc.), no un framework de MLOps / ML lifecycle. No cubre entrenamiento, inferencia, monitoreo de drift, registry de modelos, experiment tracking, data versioning.
+2. **Proyecto en estado final**: El ciclo de desarrollo ya cerró (código → tests 37/37 → CI green → deploy automatizado → docs + SDLC). AI-DLC aporta valor para *trabajo futuro* con asistente IA, no para validar lo ya entregado.
+3. **Overhead sin retorno**: Instalar `aidlc`, configurar harness (`opencode`), aprender 11 profiles y sus stages añade complejidad sin resolver ninguna deuda actual (AC-07, AC-10, runbooks operativos).
+4. **Tooling actual suficiente**: opencode + skills (planificación, TDD, code-review, security, CI/CD) ya cubren lo que AI-DLC ofrecería para desarrollo asistido.
+
+### Alternativas para trabajo futuro
+Si el proyecto evoluciona y se quiere estructurar desarrollo asistido por IA:
+- `aidlc config --harness opencode` + profiles: `feature`, `bugfix`, `infra`, `security-patch`, `refactor`.
+- Para MLOps real: evaluar MLflow, Kubeflow, DVC, ClearML, ZenML (fuera de alcance de AI-DLC).
+
+### Referencias
+- Repo: https://github.com/awslabs/aidlc-workflows
+- Docs: workflow profiles, scopes & depth, getting started
+
