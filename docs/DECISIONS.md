@@ -316,3 +316,11 @@ Si el proyecto evoluciona y se quiere estructurar desarrollo asistido por IA:
 - Repo: https://github.com/awslabs/aidlc-workflows
 - Docs: workflow profiles, scopes & depth, getting started
 
+
+
+## ADR-009 — Conteos como máximo simultáneo por frame + métricas de contexto
+
+- **Estado**: Aceptada (2026-12-07)
+- **Contexto**: el campo oficial `cuentas` del esquema reporta máximos simultáneos por frame. Esto genera confusión frente al total de objetos únicos en el video.
+- **Decisión**: mantener `cuentas` como máximo simultáneo (cumplimiento del esquema) y agregar campos extra de auditoría: `conteos_unicos_estimados` (tracks únicos aproximados) y `resumen_infracciones`/`eventos_infraccion` (deduplicados por track+tipo).
+- **Consecuencias**: el entregable sigue siendo válido para el validador; los reportes deben aclarar explícitamente la semántica para evitar lecturas erróneas.

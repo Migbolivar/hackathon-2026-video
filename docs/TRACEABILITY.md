@@ -156,3 +156,6 @@ Resultado esperado: `37 passed, 0 failed` en ambos entornos. El comando sale con
 |---|---|
 | 2026-12-06 | Versión inicial: AC-01…AC-15, mapa de 36 checks y evidencia local/producción. |
 | 2026-12-07 | Fix de error handling en stream del servidor local, fix de seek desde timeline + check 28 en la suite (37 checks), actualización de la matriz de trazabilidad y re-verificación en producción (37/37). |
+
+
+> Nota (2026-12-07): `cuentas` = máximo simultáneo por frame (criterio del esquema). Ver ADR-009 y LL-005.

@@ -12,6 +12,11 @@ El reto se considera completo cuando se cumplen todas las siguientes condiciones
 8. **AC-08** — El código fuente está subido a `https://github.com/Migbolivar/hackathon-2026-video`.
 9. **AC-09** — Existe al menos un commit en la rama `main`.
 
+## Nota de conteo
+
+- `cuentas` en `salida.json` representa **máximos simultáneos por frame** (no total acumulado de objetos únicos en el video). Esto es criterio del esquema del hackatón.
+- Campos extra (`conteos_unicos_estimados`, `eventos_infraccion`, `resumen_infracciones`) son contexto de auditoría.
+
 ## Criterios adicionales entregados
 10. **AC-10** — `frontend/video_anotado.mp4` existe y es H.264 reproducible en Chrome, Edge y Firefox.
 11. **AC-11** — El video se reproduce por HTTP con `Range`/`206` y el seek no reinicia la reproducción.

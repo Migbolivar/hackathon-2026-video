@@ -4,10 +4,11 @@
   "total_frames": 8993,
   "fps": 29.97,
   "cuentas": {
-    "carros": 8,
-    "motos": 7,
+    "carros": 9,
+    "motos": 10,
     "autobuses": 3,
-    "personas": 17,
-    "infracciones": 1
-  }
+    "personas": 20,
+    "infracciones": 19
+  },
+  "infracciones": 54480
 }

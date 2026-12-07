@@ -1,8 +1,8 @@
 # Reto 1 — Video (Hackathon IA 2026)
 
 Pipeline de visión computacional y dashboard web para el Reto 1 del Hackathon IA 2026.
-Procesa `data/video.mp4` con YOLOv8n, detecta carros, motos, autobuses, personas e
-infracciones (vehículos rojos), genera `salida.json` con el esquema oficial y un video
+Procesa `data/video.mp4` con YOLOv8s, detecta carros, motos, autobuses, personas e
+infracciones (vehículo rojo / peatón fuera de cebra, heurística), genera `salida.json` con el esquema oficial y un video
 anotado reproducible en el navegador.
 
 **Demo:** <https://magenta-gecko-c2427d.netlify.app>
@@ -12,17 +12,17 @@ anotado reproducible en el navegador.
 | Métrica | Valor |
 |---|---|
 | Frames procesados | 8.993 (29,97 FPS, 300,07 s) |
-| Carros | 8 |
-| Motos | 7 |
-| Autobuses | 3 |
-| Personas | 17 |
-| Infracciones | 1 (desde el frame 731, t = 24,39 s) |
-| Procesamiento | 1.324,73 s en CPU (~6,8 FPS) |
-| Video anotado | H.264 High, 1280x720, yuv420p, `+faststart`, 51,7 MB |
-| Verificación | 36/36 comprobaciones con Chrome real (local y producción) |
+| Carros (máx. simultáneo/frame) | 9 |
+| Motos (máx. simultáneo/frame) | 10 |
+| Autobuses (máx. simultáneo/frame) | 3 |
+| Personas (máx. simultáneo/frame) | 20 |
+| Infracciones (máx. simultáneo/frame) | 4 (8 eventos vehículo rojo + 105 peatón fuera de cebra, deduplicados) |
+| Procesamiento | 4.243 s en CPU (~2,1 FPS, `yolov8s.pt`) |
+| Video anotado | H.264, 1920x1088, yuv420p, `+faststart`, 114 MB |
+| Verificación | 37/37 comprobaciones con Chrome real (local y producción) |
 
-> Los conteos son **máximos simultáneos por frame**, no el total de objetos únicos que
-> aparecen en el video. Es el criterio del enunciado.
+> **Importante (criterio del hackatón):** los conteos de `cuentas` son **máximos simultáneos por frame** (pico de objetos detectados en un mismo frame), **no** el total acumulado de objetos únicos que aparecen a lo largo del video.  
+> Además, `salida.json` incluye campos extra de contexto (`conteos_unicos_estimados`, `eventos_infraccion`, `resumen_infracciones`) para auditoría; estos no reemplazan el campo oficial `cuentas`.
 
 ## Estructura
 
@@ -70,7 +70,7 @@ source .venv/bin/activate        # Linux/macOS
 pip install -r requirements.txt
 ```
 
-> La primera ejecución descarga `yolov8n.pt` (~6 MB). El archivo también queda en la
+> La primera ejecución descarga el modelo YOLO (`yolov8s.pt`, ~22 MB). Los pesos también quedan en la
 > raíz del repositorio.
 
 ## Pipeline
@@ -81,7 +81,7 @@ python main.py
 
 Esto ejecuta:
 
-1. `src/process_yolo.py`: lee el video frame a frame, detecta objetos con YOLOv8n,
+1. `src/process_yolo.py`: lee el video frame a frame, detecta objetos con YOLOv8s,
    marca vehículos rojos como infracción y escribe `salida.json` con las detecciones
    por frame.
 2. `src/validator.py`: valida el esquema oficial de `salida.json`.
@@ -146,7 +146,7 @@ node verify.mjs http://localhost:8000/frontend/index.html
 node verify.mjs https://magenta-gecko-c2427d.netlify.app/
 ```
 
-Resultado esperado: `36 passed, 0 failed`.
+Resultado esperado: `37 passed, 0 failed`.
 
 ## Despliegue
 

@@ -96,3 +96,14 @@ Antes de declarar una entrega como terminada:
 
 Si algo falla, la evidencia concreta está en `tools/verify/artifacts/`; no se discute de
 memoria.
+
+
+## LL-005 — "Cuentas" = máximo simultáneo por frame (no total único)
+- **Problema**: confusión natural al leer `cuentas` como "total en el video" cuando el esquema define máximos simultáneos por frame.
+- **Acción**: documentar explícitamente en README/AC; agregar `conteos_unicos_estimados` y `resumen_infracciones` como contexto.
+- **Cuidado**: tracking IoU simple sobrecuenta IDs únicos por oclusiones/switches; usar como estimación, no como verdad oficial.
+
+## LL-006 — Infracciones heurísticas necesitan calibración
+- **Problema**: regla inicial solo "vehículo rojo" (1 infracción) subestimaba; heurística de jaywalking/líneas sin calibración de ROI sobre-detectaba (54480 eventos).
+- **Acción**: dedupe por `track_id+tipo`, conservar señal roja (defendible), jaywalking solo sostenido y fuera de franja central estimada; desactivar sentido-contrario hasta calibrar dirección.
+- **Aprendizaje**: sin ROI/líneas calibradas del video, las reglas de tráfico deben declararse heurísticas y auditarse por evento.

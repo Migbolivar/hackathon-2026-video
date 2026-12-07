@@ -51,3 +51,9 @@ tools/verify/artifacts/
 # OS
 .DS_Store
 Thumbs.db
+
+# Pesos YOLO (descargables)
+*.pt
+
+# Video raw mp4v (no navegador) - no versionar
+/video_anotado.mp4
