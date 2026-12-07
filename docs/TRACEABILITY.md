@@ -36,7 +36,7 @@ Tipos de evidencia:
 | **AC-11** | El video se reproduce por HTTP con `Range`/`206` y el seek no reinicia la reproducción. | Checks 24–27, 31 y 32; el check 27 confirma que `currentTime` queda en 24,5 s tras el seek, no en 0. | Auto | Cumplido |
 | **AC-12** | El dashboard carga `salida.json` y muestra las cinco métricas sin overflow horizontal. | Checks 02, 14–23. | Auto | Cumplido |
 | **AC-13** | El frame de infracción es accesible desde la timeline y muestra la caja roja. | Checks 27, 28 y 30; captura `*-infraccion.png`. | Auto + Manual | Cumplido |
-| **AC-14** | La verificación con Chrome real reporta 37/37 en local y en producción. | `tools/verify/artifacts/localhost_frontend_index.html.json` y `magenta-gecko-c2427d.netlify.app.json`. | Auto | **Pendiente**: re-correr la suite en producción con el bundle corregido (deploy `9fe797e`). |
+| **AC-14** | La verificación con Chrome real reporta 37/37 en local y en producción. | `tools/verify/artifacts/localhost_frontend_index.html.json` y `magenta-gecko-c2427d.netlify.app.json`. | Auto | **Cumplido**: suite local y producción re-ejecutadas contra el bundle corregido, ambas en **37/37**. |
 | **AC-15** | El sitio público está disponible en <https://magenta-gecko-c2427d.netlify.app>. | Check 01 en producción; deploy `6b160a58ee6b1563bb48c274`. | Auto + Manual | Cumplido |
 
 ### Criterios sin comprobación de navegador
@@ -105,7 +105,7 @@ ejecuta.
 | Entorno | Resultado | Fecha (UTC-4) | Navegador | Artefacto |
 |---|---|---|---|---|
 | Local (`http://localhost:8000/frontend/index.html`) | 37/37 | 2026-12-07 12:45 | Chrome 158.0.8127.108 | `tools/verify/artifacts/localhost_frontend_index.html.json` |
-| Producción (`https://magenta-gecko-c2427d.netlify.app/`) | 36/36 | 2026-12-06 22:01 | Chrome 158.0.8127.108 | `tools/verify/artifacts/magenta-gecko-c2427d.netlify.app.json` |
+| Producción (`https://magenta-gecko-c2427d.netlify.app/`) | 37/37 | 2026-12-07 13:10 | Chrome 158.0.8127.108 | `tools/verify/artifacts/magenta-gecko-c2427d.netlify.app.json` |
 
 Los artefactos incluyen capturas de la página completa y del frame de infracción. Están
 ignorados por Git para no versionar binarios, pero se regeneran con los comandos de la
@@ -144,9 +144,9 @@ Resultado esperado: `37 passed, 0 failed` en ambos entornos. El comando sale con
    petición de rango del MP4 al hacer seek y Playwright la reporta como `net::ERR_ABORTED`;
    el check «sin requests fallidos» la contaba como fallo aunque el `206`, la reproducción y
    el seek funcionan. Se excluyó `net::ERR_ABORTED` de las peticiones de media en
-   `tools/verify/verify.mjs`. Las ejecuciones registradas volvieron a **37/37**. La última
-   ejecución registrada fue la local (2026-12-07 12:45); la producción se re-ejecutó
-   pendiente del redeploy del fix de timeline.
+   `tools/verify/verify.mjs`. Las ejecuciones registradas volvieron a **37/37**: la local
+   (2026-12-07 12:45) y la producción (2026-12-07 13:10), esta última tras el redeploy
+   automatizado del fix de timeline vía GitHub Actions.
 4. **Documentación y despliegue.** `docs/` no se publica en Netlify; los cambios de este
    documento no requieren redeploy del sitio.
 
@@ -155,4 +155,4 @@ Resultado esperado: `37 passed, 0 failed` en ambos entornos. El comando sale con
 | Fecha | Cambio |
 |---|---|
 | 2026-12-06 | Versión inicial: AC-01…AC-15, mapa de 36 checks y evidencia local/producción. |
-| 2026-12-07 | Fix de error handling en stream del servidor local, fix de seek desde timeline + check 28 en la suite (37 checks) y actualización de la matriz de trazabilidad. |
+| 2026-12-07 | Fix de error handling en stream del servidor local, fix de seek desde timeline + check 28 en la suite (37 checks), actualización de la matriz de trazabilidad y re-verificación en producción (37/37). |
