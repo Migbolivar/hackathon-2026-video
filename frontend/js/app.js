@@ -9,6 +9,8 @@
   // ========================================
   // STATE & CONFIG
   // ========================================
+  const MAX_TIMELINE_EVENTS = 100;
+
   const STATE = {
     data: null,
     detections: [],
@@ -23,6 +25,9 @@
     showOverlay: false,
     timelineEvents: [],
   };
+
+  // Focus trap handler del modal (reutilizado para evitar listeners duplicados)
+  let modalTrapHandler = null;
 
   const CLASS_COLORS = {
     carros: "#f97316",
@@ -66,6 +71,7 @@
 
     // Chart
     chartCanvas: document.getElementById("chart-bars"),
+    chartDataBody: document.getElementById("chart-data-body"),
 
     // Timeline
     timelineSlider: document.getElementById("timeline-slider"),
@@ -264,16 +270,6 @@
     els.modal?.addEventListener("click", (e) => {
       if (e.target === els.modal) closeModal();
     });
-
-    // Keyboard shortcuts
-    document.addEventListener("keydown", (e) => {
-      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-      if (e.key === " ") { e.preventDefault(); els.video.paused ? els.video.play() : els.video.pause(); }
-      if (e.key === "ArrowRight") { els.video.currentTime += 5; }
-      if (e.key === "ArrowLeft") { els.video.currentTime -= 5; }
-      if (e.key === "f") { els.btnFullscreen.click(); }
-      if (e.key === "Escape") { closeModal(); }
-    });
   }
 
   function closeModal() {
@@ -322,8 +318,8 @@
     video.addEventListener("play", () => { STATE.isPlaying = true; });
     video.addEventListener("pause", () => { STATE.isPlaying = false; });
 
-    window.addEventListener("resize", resizeCanvas);
     window.addEventListener("resize", () => {
+      resizeCanvas();
       if (STATE.chartInstance) STATE.chartInstance.resize();
     });
 
@@ -455,9 +451,14 @@
       seekTo(e.target.value);
     });
 
-    // Keyboard navigation
+    // Keyboard shortcuts (consolidados en un solo listener)
     document.addEventListener("keydown", (e) => {
-      if (e.target.tagName === "INPUT") return;
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key === " ") { e.preventDefault(); els.video.paused ? els.video.play() : els.video.pause(); }
+      if (e.key === "ArrowRight") { els.video.currentTime += 5; }
+      if (e.key === "ArrowLeft") { els.video.currentTime -= 5; }
+      if (e.key === "f") { els.btnFullscreen.click(); }
+      if (e.key === "Escape") { closeModal(); }
       if (e.key === ".") { e.preventDefault(); els.video.currentTime = Math.min(els.video.duration, els.video.currentTime + 1); }
       if (e.key === ",") { e.preventDefault(); els.video.currentTime = Math.max(0, els.video.currentTime - 1); }
     });
@@ -471,7 +472,7 @@
       return;
     }
 
-    els.timelineContainer.innerHTML = events.slice(0, 100).map((evt, idx) => `
+    els.timelineContainer.innerHTML = events.slice(0, MAX_TIMELINE_EVENTS).map((evt, idx) => `
       <div class="timeline-event" data-index="${idx}" data-time="${evt.time}" role="listitem" tabindex="0">
         <div class="timeline-marker" style="--event-color: ${evt.hasInfraccion ? '#ef4444' : 'var(--accent-primary)'}"></div>
         <div class="timeline-content">
@@ -527,6 +528,26 @@
     els.modal.showModal();
     STATE.selectedEvent = event;
 
+    // Focus trap básico para el modal (accesibilidad teclado)
+    const trapModal = els.modal;
+    const getFocusables = () => trapModal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    const firstF = getFocusables()[0];
+    const lastF = getFocusables()[getFocusables().length - 1];
+    if (firstF) firstF.focus();
+    trapModal.removeEventListener('keydown', modalTrapHandler);
+    modalTrapHandler = (e) => {
+      if (e.key !== 'Tab') return;
+      const f = getFocusables();
+      const ff = f[0];
+      const lf = f[f.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === ff) { e.preventDefault(); lf.focus(); }
+      } else {
+        if (document.activeElement === lf) { e.preventDefault(); ff.focus(); }
+      }
+    };
+    trapModal.addEventListener('keydown', modalTrapHandler);
+
     // Highlight in timeline
     document.querySelectorAll(".timeline-event").forEach(el => {
       el.classList.toggle("selected", el.dataset.index == STATE.timelineEvents.indexOf(event));
@@ -562,6 +583,16 @@
     const borderColors = bgColors.map(c => c.replace("0.8", "1"));
 
     if (STATE.chartInstance) STATE.chartInstance.destroy();
+
+    // Tabla accesible del chart (alternativa textual a los ejes del canvas)
+    if (els.chartDataBody) {
+      els.chartDataBody.innerHTML = values.map((v, i) => `
+        <tr>
+          <th scope="row">${labels[i]}</th>
+          <td>${v}</td>
+        </tr>
+      `).join("");
+    }
 
     STATE.chartInstance = new Chart(els.chartCanvas, {
       type: "bar",

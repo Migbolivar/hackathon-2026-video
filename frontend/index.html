@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a href="#layout" class="skip-link">Saltar al contenido principal</a>
 
   <!-- Header -->
   <header class="header" role="banner">
@@ -49,7 +50,27 @@
           <p class="hero-subtitle">Análisis con <strong>YOLOv8n</strong> · <span id="video-meta">Cargando...</span></p>
         </div>
         <div class="hero-stats" id="hero-stats" aria-label="Resumen de conteos">
-          <!-- Se llena dinámicamente -->
+          <!-- Skeletons de carga -->
+          <div class="stat-chip skeleton-stat" aria-hidden="true">
+            <span class="stat-value skeleton">—</span>
+            <span class="stat-label skeleton">—</span>
+          </div>
+          <div class="stat-chip skeleton-stat" aria-hidden="true">
+            <span class="stat-value skeleton">—</span>
+            <span class="stat-label skeleton">—</span>
+          </div>
+          <div class="stat-chip skeleton-stat" aria-hidden="true">
+            <span class="stat-value skeleton">—</span>
+            <span class="stat-label skeleton">—</span>
+          </div>
+          <div class="stat-chip skeleton-stat" aria-hidden="true">
+            <span class="stat-value skeleton">—</span>
+            <span class="stat-label skeleton">—</span>
+          </div>
+          <div class="stat-chip skeleton-stat" aria-hidden="true">
+            <span class="stat-value skeleton">—</span>
+            <span class="stat-label skeleton">—</span>
+          </div>
         </div>
       </div>
     </section>
@@ -105,10 +126,30 @@
         </header>
 
         <!-- Tarjetas de métricas -->
-        <section class="metrics-section" aria-labelledby="metrics-title">
+        <section class="metrics-section" id="resultados" aria-labelledby="metrics-title">
           <h3 id="metrics-title" class="section-title">Conteos Máximos Simultáneos</h3>
           <div class="metrics-grid" id="metrics-grid">
-            <!-- Se llena dinámicamente -->
+            <!-- Skeletons de carga -->
+            <div class="metric-card skeleton" aria-hidden="true">
+              <span class="metric-value skeleton">—</span>
+              <span class="metric-label skeleton">—</span>
+            </div>
+            <div class="metric-card skeleton" aria-hidden="true">
+              <span class="metric-value skeleton">—</span>
+              <span class="metric-label skeleton">—</span>
+            </div>
+            <div class="metric-card skeleton" aria-hidden="true">
+              <span class="metric-value skeleton">—</span>
+              <span class="metric-label skeleton">—</span>
+            </div>
+            <div class="metric-card skeleton" aria-hidden="true">
+              <span class="metric-value skeleton">—</span>
+              <span class="metric-label skeleton">—</span>
+            </div>
+            <div class="metric-card skeleton" aria-hidden="true">
+              <span class="metric-value skeleton">—</span>
+              <span class="metric-label skeleton">—</span>
+            </div>
           </div>
         </section>
 
@@ -116,7 +157,13 @@
         <section class="chart-section" aria-labelledby="chart-title">
           <h3 id="chart-title" class="section-title">Distribución</h3>
           <div class="chart-wrapper">
-            <canvas id="chart-bars" height="220"></canvas>
+            <div class="chart-skeleton skeleton" role="status" aria-label="Cargando gráfico de distribución">
+              <span class="sr-only">Cargando gráfico de distribución…</span>
+            </div>
+            <canvas id="chart-bars" height="220" aria-hidden="true"></canvas>
+            <table class="sr-only" aria-labelledby="chart-title">
+              <tbody id="chart-data-body"></tbody>
+            </table>
           </div>
         </section>
 
@@ -128,7 +175,13 @@
             <span id="timeline-time">0:00 / 0:00</span>
           </div>
           <div class="timeline-container" id="timeline-container" role="list" aria-label="Eventos de detección">
-            <!-- Se llena dinámicamente -->
+            <!-- Skeletons de carga -->
+            <div class="timeline-event skeleton-timeline" aria-hidden="true">
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <div class="timeline-time skeleton">Cargando…</div>
+              </div>
+            </div>
           </div>
         </section>
 

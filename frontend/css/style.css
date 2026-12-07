@@ -19,7 +19,7 @@
   /* Texto */
   --text-primary: #f1f5f9;      /* títulos, contenido principal */
   --text-secondary: #94a3b8;    /* labels, metadata */
-  --text-muted: #64748b;        /* placeholders, hints */
+  --text-muted: #7f8ea3;        /* placeholders, hints (AA >= 4.5:1) */
   --text-inverse: #0b1120;      /* sobre fondos claros */
 
   /* Acentos semánticos */
@@ -144,6 +144,26 @@ code, pre { font-family: var(--font-mono); }
 :focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  z-index: calc(var(--z-toast) + 10);
+  padding: var(--space-2) var(--space-4);
+  background: var(--accent-primary);
+  color: var(--bg-deep);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus-visible {
+  top: var(--space-4);
 }
 
 /* ========================================
@@ -684,6 +704,13 @@ code, pre { font-family: var(--font-mono); }
 .metric-card[data-type="personas"] { --accent-color: var(--color-personas); }
 .metric-card[data-type="infracciones"] { --accent-color: var(--color-infracciones); }
 
+/* Empty state */
+.empty-state {
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--text-muted);
+}
+
 /* ========================================
    CHART
    ======================================== */
@@ -1014,6 +1041,24 @@ code, pre { font-family: var(--font-mono); }
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
+
+/* Skeletons específicos */
+.skeleton-stat { pointer-events: none; }
+
+.chart-skeleton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 220px;
+}
+
+.skeleton-timeline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+}
+.skeleton-timeline .timeline-marker { display: none; }
 
 /* ========================================
    UTILITIES
