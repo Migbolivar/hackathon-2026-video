@@ -72,6 +72,7 @@
     // Chart
     chartCanvas: document.getElementById("chart-bars"),
     chartDataBody: document.getElementById("chart-data-body"),
+    chartSkeleton: document.querySelector(".chart-skeleton"),
 
     // Timeline
     timelineSlider: document.getElementById("timeline-slider"),
@@ -616,6 +617,9 @@
         animation: { duration: 800 },
       },
     });
+
+    // Ocultar skeleton al renderizar el chart
+    if (els.chartSkeleton) els.chartSkeleton.classList.add("hidden");
   }
 
   // ========================================
